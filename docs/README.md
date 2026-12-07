@@ -100,7 +100,7 @@ In case you see the need for mocking, please hand-roll your mocks.
 2. Create a branch off `main`  
    `<firstname>_<lastname>_session_1_iteration_1_<pairing-partner-name>`
 3. Push this branch to the repository
-4. Make sure a JDK 25 is installed (Maven uses your `JAVA_HOME`; Gradle downloads a JDK 25 toolchain automatically if none is found)
+4. Make sure a JDK 25 is installed
 5. Run `./mvnw clean verify` or `./gradlew clean check` via your terminal
 6. Open the project in your IDE of choice
 7. Update `mainClass` in Gradle or Maven config to point to either Kotlin or Java main method depending on your choice of language
