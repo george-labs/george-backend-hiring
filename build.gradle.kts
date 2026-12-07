@@ -1,7 +1,7 @@
 plugins {
     java
     application
-    kotlin("jvm") version "1.9.23"
+    kotlin("jvm") version "2.5.0"
 }
 
 application {
@@ -23,17 +23,18 @@ repositories {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.23")
-    testImplementation(platform("org.junit:junit-bom:5.10.2"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 tasks.test {
     useJUnitPlatform()
+    failOnNoDiscoveredTests = false
     testLogging {
         events("passed", "skipped", "failed")
     }
