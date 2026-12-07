@@ -86,11 +86,11 @@ If we do not continue the recruiting process with you, we will send you a detail
 
 ### Requirements
 
-Please use Kotlin or Java 21 as a programming language, the project is already setup to support both.
+Please use Kotlin or Java 25 as a programming language, the project is already setup to support both.
 No Frameworks are allowed for this exercise.
 No other libraries than JUnit and the Kotlin Standard Library must be used.
 The project is set up to be used with Gradle and Maven using their respective wrappers.
-Currently, JUnit 5 as well as Kotlin are configured in the `pom.xml` as well as in the `build.gradle.kts`.
+Currently, JUnit 6 (Jupiter) as well as Kotlin 2.5 are configured in the `pom.xml` as well as in the `build.gradle.kts`.
 We don’t allow any mocking library.
 In case you see the need for mocking, please hand-roll your mocks.
 
@@ -100,10 +100,11 @@ In case you see the need for mocking, please hand-roll your mocks.
 2. Create a branch off `main`  
    `<firstname>_<lastname>_session_1_iteration_1_<pairing-partner-name>`
 3. Push this branch to the repository
-4. Run `./mvnw clean verify` or `./gradlew clean check` via your terminal
-5. Open the project in your IDE of choice
-6. Update `mainClass` in Gradle or Maven config to point to either Kotlin or Java main method depending on your choice of language
-7. Create a dummy unit test and run it
-8. Read the requirements from the _Requirements_ section  
+4. Make sure a JDK 25 is installed (Maven uses your `JAVA_HOME`; Gradle downloads a JDK 25 toolchain automatically if none is found)
+5. Run `./mvnw clean verify` or `./gradlew clean check` via your terminal
+6. Open the project in your IDE of choice
+7. Update `mainClass` in Gradle or Maven config to point to either Kotlin or Java main method depending on your choice of language
+8. Create a dummy unit test and run it
+9. Read the requirements from the _Requirements_ section  
    Please only read one iteration at a time, starting with iteration 1
-9. Please think about how you will approach this problem in code for a few minutes before you start coding
+10. Please think about how you will approach this problem in code for a few minutes before you start coding
