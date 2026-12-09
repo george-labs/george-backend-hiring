@@ -5,6 +5,6 @@ import java.util.List;
 public class CmdLineReader extends words.InputStreamReader implements ReadInput {
     @Override
     public List<String> readUserInput() {
-        return readUserInput(System.in);
+        return readUserInputOneLine(System.in);
     }
 }
