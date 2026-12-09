@@ -1,4 +1,5 @@
 
+import words.Configuration;
 import words.TaskRunner;
 import words.WordCountRunner;
 
