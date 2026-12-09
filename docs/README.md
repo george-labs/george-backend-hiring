@@ -86,11 +86,11 @@ If we do not continue the recruiting process with you, we will send you a detail
 
 ### Requirements
 
-Please use Kotlin or Java 21 as a programming language, the project is already setup to support both.
+Please use Kotlin or Java 25 as a programming language, the project is already setup to support both.
 No Frameworks are allowed for this exercise.
 No other libraries than JUnit and the Kotlin Standard Library must be used.
 The project is set up to be used with Gradle and Maven using their respective wrappers.
-Currently, JUnit 5 as well as Kotlin are configured in the `pom.xml` as well as in the `build.gradle.kts`.
+Currently, JUnit 6 (Jupiter) as well as Kotlin 2.5 are configured in the `pom.xml` as well as in the `build.gradle.kts`.
 We don’t allow any mocking library.
 In case you see the need for mocking, please hand-roll your mocks.
 
