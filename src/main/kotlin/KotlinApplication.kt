@@ -8,5 +8,5 @@ fun main(args: Array<String>) {
         ?.bufferedReader()?.use { it.readLines() } ?: error("Could not find stopwords.txt")
 
     val counter = Counter()
-    println("Number of words: " + counter.count(text, stopWords.map { it.trim() }))
+    println("Number of words: " + counter.count(text, stopWords.map { it.trim() + " unique: " + stopWords.toSet().count() }))
 }
