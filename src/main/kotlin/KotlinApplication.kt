@@ -7,7 +7,8 @@ fun main(args: Array<String>) {
     if (textReader is StdinTextReader) print("Enter text: ")
 
     val text = textReader.readText()
-    val stopWords = Path("src/main/resources/stopwords.txt").readLines()
+    val stopWords = FileTextReader::class.java.getResourceAsStream("/stopwords.txt")
+        ?.bufferedReader()?.use { it.readLines() } ?: error("Could not find stopwords.txt")
 
     val counter = Counter()
     println("Number of words: " + counter.count(text, stopWords.map { it.trim() }))
