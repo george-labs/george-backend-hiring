@@ -1,9 +1,6 @@
-import kotlin.io.path.Path
-import kotlin.io.path.readLines
-
 fun main(args: Array<String>) {
     val fileName = args.getOrNull(0)
-    val textReader : TextReader = fileName?.let { FileTextReader(it) } ?: StdinTextReader()
+    val textReader : TextReader = fileName?.let { FileTextReader(it) } ?: StdinTextReader(System.`in`)
     if (textReader is StdinTextReader) print("Enter text: ")
 
     val text = textReader.readText()
