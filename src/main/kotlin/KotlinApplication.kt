@@ -7,5 +7,5 @@ fun main(args: Array<String>) {
     val inputData = scanner.nextLine()
 
     val text = Text(inputData)
-
+    println(text.countNumberOfWords())
 }
