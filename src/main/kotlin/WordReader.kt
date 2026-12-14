@@ -1,23 +1,28 @@
-import com.sun.tools.javac.tree.TreeInfo.args
+import java.io.File
 import java.io.FileNotFoundException
+import java.util.*
 
-class WordReader(args: Array<String>, stopWordsFilePath: String ) {
+class WordReader(val args: Array<String>, val stopWordsFilePath: String ) {
 
-     fun getData(): String{
+    fun getData(): String {
 
-        try {
+        val scanner = Scanner(System.`in`)
+        return try {
             val filePath = args[0]
-            val text = Text(args[0], stopWordsFilePath)
-            println(text.countNumberOfWords())
+            val file = File(filePath)
+            if(!file.exists()) throw FileNotFoundException()
+            val text = Text(filePath = filePath, stopWordsFilePath = stopWordsFilePath, inputData = "")
+            text.getOutputMessage()
         } catch (e: FileNotFoundException) {
-        println("The ${args[0]} filepath was incorrect")
-        }
-        catch (e: IndexOutOfBoundsException) {
-        println("The filepath was not given")
-        while (scanner.hasNextLine()) {
-            val line = scanner.nextLine()
-            println(line)
-        }
-        }
+            "The ${args[0]} filepath was incorrect"
+        } catch (e: IndexOutOfBoundsException) {
+            println("The filepath was not given")
 
+            val inputData = scanner.nextLine()
+            val text = Text(filePath = "", stopWordsFilePath = stopWordsFilePath, inputData = inputData)
+            text.getOutputMessage()
+        } catch (e: Exception) {
+            "${e.message}"
+        }
     }
+}

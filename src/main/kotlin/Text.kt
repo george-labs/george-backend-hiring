@@ -7,7 +7,9 @@ import java.io.File
  * @property stopWordsFilePath The file that contains all the stopwords
  *
  */
-class Text(val filePath: String, val stopWordsFilePath: String) {
+class Text(val filePath: String, val stopWordsFilePath: String, val inputData: String) {
+    // Secondary constructor that takes age as a
+    // String and converts it to an Int
 
     /**
      * Counts the number of words in the text block.
@@ -21,9 +23,16 @@ class Text(val filePath: String, val stopWordsFilePath: String) {
      * @return The number of valid words in the text block.
      */
     fun countNumberOfWords(): Int {
-        val listOfWords = getWordsFromFilePath()
         val stopWords = getStopWords()
-        val numberOfWords = listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+        val numberOfWords = if (!filePath.isEmpty()){
+            val listOfWords = getWordsFromFilePath()
+            listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+        }
+        else {
+            val listOfWords = inputData.split(Regex("\\s+"))
+            listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+        }
+
         return numberOfWords
     }
 
