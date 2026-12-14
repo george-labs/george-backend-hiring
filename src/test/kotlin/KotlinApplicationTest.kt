@@ -36,4 +36,19 @@ class KotlinApplicationTest {
         }
     }
 
-}
+
+    @Test
+    fun `create test where text contain a number value inside one of the words and check if outputmessage is correct`() {
+
+            // GIVEN
+            val name = "Mary had a little1 lamb"
+
+            // WHEN
+            val text = Text(name)
+
+            val getOutputMessage = text.getOutputMessage()
+
+            // THEN
+            assert("Number of words: 4" == getOutputMessage)
+        }
+    }

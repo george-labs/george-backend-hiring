@@ -1,4 +1,3 @@
-
 /**
  * Represents a block of text and provides methods for text analysis.
  *
@@ -18,6 +17,18 @@ class Text(val textBlock: String) {
      */
     fun countNumberOfWords(): Int {
         val listOfWords = textBlock.split(" ")
-        return listOfWords.count { it.matches(Regex("[a-zA-Z]+")) }
+        val numberOfWords = listOfWords.count { it.matches(Regex("[a-zA-Z]+")) }
+        return numberOfWords
+    }
+
+    /**
+     * Generates a formatted message containing the number of words
+     * in the text block.
+     *
+     * @return A string displaying the number of words calculated
+     * by [countNumberOfWords].
+     */
+    fun getOutputMessage(): String {
+        return "Number of words: ${countNumberOfWords()}"
     }
 }
