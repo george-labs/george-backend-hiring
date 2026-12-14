@@ -6,34 +6,33 @@ class KotlinApplicationTest {
     fun `create test where text doesn't contain any numerical values`() {
 
         @Test
-        fun `should accept a name containing only letters`() {
+        fun `should accept words containing only letters filter stopwords`() {
             // GIVEN
             val name = "Mary had a little lamb"
+            val filePath = "/home/elis/IdeaProjects/george-backend-hiring/src/main/resources/stopwords.txt"
 
             // WHEN
-            val text = Text(name)
-            val numberOfWords = text.countNumberOfWords()
-
-            // THEN
-            assert(numberOfWords == 5)
-        }
-    }
-
-    @Test
-    fun `create test where text contain a number value inside one of the words`() {
-
-        @Test
-        fun `should accept a name containing only letters`() {
-            // GIVEN
-            val name = "Mary had a little1 lamb"
-
-            // WHEN
-            val text = Text(name)
+            val text = Text(name, filePath )
             val numberOfWords = text.countNumberOfWords()
 
             // THEN
             assert(numberOfWords == 4)
         }
+    }
+
+    @Test
+    fun `create test where text contain a number value inside one of the words`() {
+            // GIVEN
+            val name = "Mary had a little1 lamb"
+            val filePath = "/home/elis/IdeaProjects/george-backend-hiring/src/main/resources/stopwords1.txt"
+
+
+            // WHEN
+            val text = Text(name, filePath)
+            val numberOfWords = text.countNumberOfWords()
+
+            // THEN
+            assert(numberOfWords == 2)
     }
 
 
@@ -42,13 +41,34 @@ class KotlinApplicationTest {
 
             // GIVEN
             val name = "Mary had a little1 lamb"
+            val filePath = "/home/elis/IdeaProjects/george-backend-hiring/src/main/resources/stopwords1.txt"
 
             // WHEN
-            val text = Text(name)
+            val text = Text(name, filePath)
 
-            val getOutputMessage = text.getOutputMessage()
+            val observedOutputMessage = text.getOutputMessage()
+
+            val expectedOutputMessage = "Number of words: 2"
 
             // THEN
-            assert("Number of words: 4" == getOutputMessage)
+            assert(expectedOutputMessage == observedOutputMessage)
         }
+
+    @Test
+    fun `create test where text contain a number value inside one of the words and one of the stopwords is not considered`() {
+
+        // GIVEN
+        val name = "Mary had A little1 lamb"
+        val filePath = "/home/elis/IdeaProjects/george-backend-hiring/src/main/resources/stopwords1.txt"
+
+        // WHEN
+        val text = Text(name, filePath)
+
+        val observedOutputMessage = text.getOutputMessage()
+
+        val expectedOutputMessage = "Number of words: 3"
+
+        // THEN
+        assert(expectedOutputMessage == observedOutputMessage)
+    }
     }
