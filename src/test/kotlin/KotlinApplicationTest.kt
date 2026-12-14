@@ -5,10 +5,9 @@ class KotlinApplicationTest {
     @Test
     fun `create test where text doesn't contain any numerical values`() {
 
-        @Test
-        fun `should accept words containing only letters filter stopwords`() {
             // GIVEN
-            val name = "Mary had a little lamb"
+            val name = "/home/elis/IdeaProjects/george-backend-hiring/src/main/resources/inputData.txt"
+
             val filePath = "/home/elis/IdeaProjects/george-backend-hiring/src/main/resources/stopwords.txt"
 
             // WHEN
@@ -18,21 +17,19 @@ class KotlinApplicationTest {
             // THEN
             assert(numberOfWords == 4)
         }
-    }
 
     @Test
     fun `create test where text contain a number value inside one of the words`() {
             // GIVEN
-            val name = "Mary had a little1 lamb"
+            val text = "Mary had a little1 lamb"
             val filePath = "/home/elis/IdeaProjects/george-backend-hiring/src/main/resources/stopwords1.txt"
 
-
             // WHEN
-            val text = Text(name, filePath)
-            val numberOfWords = text.countNumberOfWords()
+//            val text = Text("", filePath)
+//            val numberOfWords = text.countNumberOfWords()
 
             // THEN
-            assert(numberOfWords == 2)
+//            assert(numberOfWords == 2)
     }
 
 

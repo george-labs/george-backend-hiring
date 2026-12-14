@@ -3,9 +3,11 @@ import java.io.File
 /**
  * Represents a block of text and provides methods for text analysis.
  *
- * @property textBlock The text to be analyzed.
+ * @property filePath The file whose text content will be analyzed
+ * @property stopWordsFilePath The file that contains all the stopwords
+ *
  */
-class Text(val textBlock: String, val stopWordsFilePath: String) {
+class Text(val filePath: String, val stopWordsFilePath: String) {
 
     /**
      * Counts the number of words in the text block.
@@ -19,11 +21,30 @@ class Text(val textBlock: String, val stopWordsFilePath: String) {
      * @return The number of valid words in the text block.
      */
     fun countNumberOfWords(): Int {
-        val listOfWords = textBlock.split(" ")
+        val listOfWords = getWordsFromFilePath()
         val stopWords = getStopWords()
         val numberOfWords = listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
         return numberOfWords
     }
+
+    /**
+     * Reads the file at [filePath] and splits its contents into words
+     * using whitespace as a delimiter.
+     *
+     * @return A list of words extracted from all lines of the file.
+     * @throws java.io.IOException If an error occurs while reading the file.
+     */
+    private fun getWordsFromFilePath(): List<String> {
+
+        val file = File(filePath)
+        return try {
+            return file.readLines().flatMap { line -> line.split(Regex("\\s+")) }
+        }
+        catch (e: Exception) {
+             listOf<String>()
+        }
+    }
+
 
     /**
      * Reads stop words from the file specified by [stopWordsFilePath].
