@@ -39,8 +39,8 @@ class Text(val textBlock: String, val stopWordsFilePath: String) {
             val file = File(stopWordsFilePath)
             return file.readLines().toHashSet()
 
-        } catch (e: NullPointerException) {
-            return HashSet<String>()
+        } catch (_: NullPointerException) {
+            return hashSetOf()
         }
     }
 
