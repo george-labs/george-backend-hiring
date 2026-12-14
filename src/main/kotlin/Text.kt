@@ -8,8 +8,37 @@ import java.io.File
  *
  */
 class Text(val filePath: String, val stopWordsFilePath: String, val inputData: String) {
-    // Secondary constructor that takes age as a
-    // String and converts it to an Int
+    /**
+     * Counts the number of words in the text block and unique words.
+     *
+     * The text is split by spaces, and only words consisting entirely
+     * of English alphabetic characters (a-z, A-Z) are counted. Punctuation is removed from the word.
+     * Words containing numbers, punctuation, or special characters and words
+     * in the file stopwords.txt
+     * are excluded.
+     *
+     * @return The number of valid words in the text block.
+     */
+    fun countNumberOfWordsAndUniqueWords(): Pair<Int, Int> {
+        val stopWords = getStopWords()
+        val number = if (!filePath.isEmpty()){
+            val listOfWords = getWordsFromFilePath()
+            val numberOfWords = listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+            val uniqueWords = countUniqueWords(listOfWords)
+
+             Pair(numberOfWords, uniqueWords)
+        }
+        else {
+            val listOfWords = inputData.split(Regex("[\\s-]+")).map { it.replace(".", "") }
+            val numberOfWords = listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+            val uniqueWords = countUniqueWords(listOfWords)
+
+            Pair(numberOfWords, uniqueWords)
+        }
+
+        return number
+    }
+
 
     /**
      * Counts the number of words in the text block.
@@ -24,17 +53,26 @@ class Text(val filePath: String, val stopWordsFilePath: String, val inputData: S
      */
     fun countNumberOfWords(): Int {
         val stopWords = getStopWords()
-        val numberOfWords = if (!filePath.isEmpty()){
+        val number = if (!filePath.isEmpty()){
             val listOfWords = getWordsFromFilePath()
-            listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+            val numberOfWords = listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+
+            numberOfWords
         }
         else {
-            val listOfWords = inputData.split(Regex("\\s+"))
-            listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+            val listOfWords = inputData.split(Regex("[\\s-]+")).map { it.replace(".", "") }
+            val numberOfWords = listOfWords.filter { !stopWords.contains(it) }.count { it.matches(Regex("[a-zA-Z]+")) }
+
+           numberOfWords
         }
 
-        return numberOfWords
+        return number
     }
+
+    fun countUniqueWords(list: List<String>): Int {
+        return list.toHashSet().size
+    }
+
 
     /**
      * Reads the file at [filePath] and splits its contents into words
@@ -47,7 +85,7 @@ class Text(val filePath: String, val stopWordsFilePath: String, val inputData: S
 
         val file = File(filePath)
         return try {
-            return file.readLines().flatMap { line -> line.split(Regex("\\s+")) }
+            return file.readLines().flatMap { line -> line.split(Regex("[\\s-]+")) }
         }
         catch (e: Exception) {
              listOf<String>()
@@ -82,6 +120,6 @@ class Text(val filePath: String, val stopWordsFilePath: String, val inputData: S
      * by [countNumberOfWords].
      */
     fun getOutputMessage(): String {
-        return "Number of words: ${countNumberOfWords()}"
+        return "Number of words: ${countNumberOfWordsAndUniqueWords().first}, unique: ${countNumberOfWordsAndUniqueWords().second}"
     }
 }
