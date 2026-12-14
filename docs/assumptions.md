@@ -8,3 +8,4 @@ We start with the assumption that if the stop word is case-sensitive, so a is di
 
 ## Iteration 3
 We start with the assumption that if the file path is incorrect then we return : "File path was incorrect"
+The assumption is that when the user enters the text, it will be a single line.
