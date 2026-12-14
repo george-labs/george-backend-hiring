@@ -5,3 +5,6 @@ We start with the assumption that if a word contains any value that is not a-z o
 
 ## Iteration 2
 We start with the assumption that if the stop word is case-sensitive, so a is different from A or an to AN.
+
+## Iteration 3
+We start with the assumption that if the file path is incorrect then we return : "File path was incorrect"
