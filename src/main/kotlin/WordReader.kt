@@ -17,7 +17,7 @@ class WordReader(val args: Array<String>, val stopWordsFilePath: String ) {
             "The ${args[0]} filepath was incorrect"
         } catch (e: IndexOutOfBoundsException) {
             println("The filepath was not given")
-
+            println("Enter text: ")
             val inputData = scanner.nextLine()
             val text = Text(filePath = "", stopWordsFilePath = stopWordsFilePath, inputData = inputData)
             text.getOutputMessage()
