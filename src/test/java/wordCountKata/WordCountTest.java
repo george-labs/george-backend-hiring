@@ -2,17 +2,20 @@ package wordCountKata;
 
 import io.ReadFile;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import wordCountKata.Mocks.ReadFileMock;
+
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class WordCountTest {
 
-    final ReadFile readFile = new ReadFile();
-    
     @Test
     void testWordCountWithEmptyText() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = "";
 
@@ -23,22 +26,29 @@ class WordCountTest {
         assertEquals(0, result);
     }
 
-    @Test
-    void testWordCountWithSentenceWithStopWord() {
+    @ParameterizedTest
+    @CsvSource(value = {
+            "'Mary had a little lamb', 4",
+            "'Have you tried turning it on and off again?', 7",
+            "'The world is watching me', 4"
+    })
+    void testWordCountWithSentenceWithStopWord(final String input, final int expected) {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of("the", "a", "on", "off"));
+
         final WordCount wordCount = new WordCount(readFile);
-        final String input = "Mary had a little lamb";
 
         //WHEN
         final int result = wordCount.countWord(input);
 
         //THEN
-        assertEquals(4, result);
+        assertEquals(expected, result);
     }
 
     @Test
     void testWordCountWithEmptySpace() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = " ";
 
@@ -52,6 +62,7 @@ class WordCountTest {
     @Test
     void testWordCountWithSentenceWithoutSpaces() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = "Maryhadalittlelamb";
 
@@ -65,6 +76,7 @@ class WordCountTest {
     @Test
     void testWordCountWithSentenceWithTwoWords() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = "Two words";
 
@@ -78,6 +90,7 @@ class WordCountTest {
     @Test
     void testWordCountWithSentenceWithNumberInText() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = "1 2 3 4 5";
 
@@ -91,6 +104,7 @@ class WordCountTest {
     @Test
     void testWordCountWithNumberInSentence() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = "Mary had 1 lamb";
 
@@ -104,6 +118,7 @@ class WordCountTest {
     @Test
     void testWordCountWithSpecialCharacters() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = "!@#$%^&*()";
 
@@ -117,6 +132,7 @@ class WordCountTest {
     @Test
     void testWordCountWithNull() {
         //GIVEN
+        final ReadFile readFile = new ReadFileMock(Set.of(""));
         final WordCount wordCount = new WordCount(readFile);
         final String input = null;
 
@@ -126,5 +142,6 @@ class WordCountTest {
         //THEN
         assertEquals(0, result);
     }
+
 
 }

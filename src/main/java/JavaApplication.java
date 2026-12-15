@@ -1,4 +1,5 @@
 import io.ReadFile;
+import io.impl.ReadStopwordsFileImpl;
 import wordCountKata.WordCount;
 
 import java.util.Scanner;
@@ -10,7 +11,7 @@ public class JavaApplication {
         System.out.print("Enter text: ");
         final String text = scanner.nextLine();
 
-        final ReadFile readFile = new ReadFile();
+        final ReadFile readFile = new ReadStopwordsFileImpl();
         final WordCount wordCount = new WordCount(readFile);
         final int numberOfWords = wordCount.countWord(text);
 
