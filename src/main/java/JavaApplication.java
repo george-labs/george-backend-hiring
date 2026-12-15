@@ -6,7 +6,7 @@ public class JavaApplication {
 
     static void main() {
         final Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter text:") ;
+        System.out.print("Enter text: ") ;
         final String text = scanner.nextLine();
 
         final WordCount wordCount = new WordCount();
