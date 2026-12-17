@@ -1,8 +1,9 @@
 package hiring.wordcount
 
 import hiring.wordcount.model.InputString
+import hiring.wordcount.model.Stopwords
 
-class WordCounter {
+class WordCounter(private val stopwords: Stopwords = Stopwords.EMPTY) {
 
 	private val wordDefinition = "([a-zA-Z]+)".toRegex()
 
@@ -17,6 +18,9 @@ class WordCounter {
 	fun count(words: InputString): Int {
 		if (words.string.isBlank()) return 0
 
-		return wordDefinition.findAll(words.string).count()
+		val initialList = wordDefinition.findAll(words.string).map { it.value }.toList()
+		val filteredList = initialList.filter { !stopwords.words.contains(it) }
+
+		return filteredList.size
 	}
 }
