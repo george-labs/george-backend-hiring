@@ -15,7 +15,7 @@ private const val INPUT_MAX_LEN: Int = 10_000
  * Supports reading from file or from stdin.
  *
  */
-class InputStringFactory(private val stdin: InputStream, private val stdout: PrintStream = System.out) {
+class InputStringFactory(private val stdin: InputStream = System.`in`, private val stdout: PrintStream = System.out) {
 
 
 	/**
@@ -27,6 +27,7 @@ class InputStringFactory(private val stdin: InputStream, private val stdout: Pri
 	fun readInputString(sourceFilePath: Path?): InputString? {
 
 		return if (sourceFilePath != null) {
+			// read from file
 			readInputStringFromFile(sourceFilePath)
 		} else {
 			// read from stdin
@@ -41,7 +42,7 @@ class InputStringFactory(private val stdin: InputStream, private val stdout: Pri
 	 */
 	private fun readInputStringFromStdin(stdin: InputStream, stdout: PrintStream): InputString? {
 
-		stdout.println("Enter text: ")
+		stdout.print("Enter text: ")
 
 		// read from stdin
 		val input = try {
@@ -52,7 +53,7 @@ class InputStringFactory(private val stdin: InputStream, private val stdout: Pri
 		}
 
 		// check input, break on no input
-		if (input.isBlank()) return null
+		if (input.isNullOrBlank()) return null
 
 		// safety limit on input
 		if (input.length > INPUT_MAX_LEN) return null
@@ -70,7 +71,7 @@ class InputStringFactory(private val stdin: InputStream, private val stdout: Pri
 	 * lamb
 	 * ```
 	 */
-	internal fun readInputStringFromFile(sourceFilePath: Path): InputString {
+	private fun readInputStringFromFile(sourceFilePath: Path): InputString {
 		// check file exists and is readable
 		InputFileValidationUtils.verifyInputFileIsReadable(sourceFilePath)
 
