@@ -6,7 +6,7 @@ plugins {
 
 application {
     // NOTE: In case you choose a different main class, make sure to update this path
-    mainClass = "KotlinApplicationKt"
+    mainClass = "hiring.wordcount.KotlinApplicationKt"
     // mainClass = "JavaApplication"
 }
 
