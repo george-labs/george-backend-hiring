@@ -1,8 +1,9 @@
 package hiring.wordcount
 
+import hiring.wordcount.counter.WordCounter
 import hiring.wordcount.io.StopwordsReader
 import hiring.wordcount.model.InputString
-import hiring.wordcount.util.StopwordFileUtils
+import hiring.wordcount.util.FileUtils
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
@@ -24,7 +25,7 @@ class WordCounterE2ETests {
 			off
 		""".trimIndent()
 
-		val stopwordsFile = StopwordFileUtils.createTempStopwordsFile(tempDir, stopwordsContent)
+		val stopwordsFile = FileUtils.createTempFileWithContent(tempDir, stopwordsContent)
 
 		val stopwords = StopwordsReader().readFromFile(stopwordsFile)
 		val wordCounter = WordCounter(stopwords)

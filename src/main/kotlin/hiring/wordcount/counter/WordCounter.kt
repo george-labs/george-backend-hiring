@@ -1,4 +1,4 @@
-package hiring.wordcount
+package hiring.wordcount.counter
 
 import hiring.wordcount.model.InputString
 import hiring.wordcount.model.Stopwords

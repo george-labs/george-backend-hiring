@@ -1,5 +1,6 @@
 package hiring.wordcount
 
+import hiring.wordcount.counter.WordCounter
 import hiring.wordcount.model.InputString
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test

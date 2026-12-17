@@ -1,9 +1,9 @@
 package hiring.wordcount.io
 
-import hiring.wordcount.WordCounter
+import hiring.wordcount.counter.WordCounter
+import hiring.wordcount.io.utils.InputFileValidationUtils
 import hiring.wordcount.model.InputString
 import hiring.wordcount.model.Stopwords
-import java.io.FileNotFoundException
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
@@ -21,10 +21,7 @@ class StopwordsReader {
 	 * @throws java.io.IOException in case a file is rejected
 	 */
 	fun readFromFile(pathToFile: Path): Stopwords {
-		// check file exists and is readable
-		if (!Files.exists(pathToFile)) throw FileNotFoundException(pathToFile.toString())
-		if (!Files.isRegularFile(pathToFile)) throw IOException("Path does not point to a file!")
-		if (!Files.isReadable(pathToFile)) throw IOException("File  is not readable!")
+		InputFileValidationUtils.verifyInputFileIsReadable(pathToFile)
 
 		val linesFromFile = Files.readAllLines(pathToFile).filter { it.isNotBlank() }.map { it.trim() }
 

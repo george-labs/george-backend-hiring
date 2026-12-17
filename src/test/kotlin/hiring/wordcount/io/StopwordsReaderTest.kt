@@ -1,6 +1,6 @@
 package hiring.wordcount.io
 
-import hiring.wordcount.util.StopwordFileUtils
+import hiring.wordcount.util.FileUtils
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -8,7 +8,6 @@ import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
 import java.io.FileNotFoundException
 import java.io.IOException
-import java.nio.file.Files
 import java.nio.file.Path
 
 class StopwordsReaderTest {
@@ -24,7 +23,7 @@ class StopwordsReaderTest {
 		""".trimIndent()
 
 		// store the stopwords in a file and return the path to the file
-		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, stopwordsString)
+		val stopwordsFilePath = FileUtils.createTempFileWithContent(tempDir, stopwordsString)
 
 		val stopwords = StopwordsReader().readFromFile(stopwordsFilePath)
 
@@ -34,7 +33,7 @@ class StopwordsReaderTest {
 
 	@Test
 	fun `read empty stopwords file`(@TempDir tempDir: Path) {
-		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, "")
+		val stopwordsFilePath = FileUtils.createTempFileWithContent(tempDir, "")
 
 		val stopwords = StopwordsReader().readFromFile(stopwordsFilePath)
 
@@ -59,7 +58,7 @@ class StopwordsReaderTest {
 		""".trimIndent()
 
 		// store the stopwords in a file and return the path to the file
-		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, stopwordsString)
+		val stopwordsFilePath = FileUtils.createTempFileWithContent(tempDir, stopwordsString)
 
 		assertThrows<IOException> {
 			StopwordsReader().readFromFile(stopwordsFilePath)
@@ -81,7 +80,7 @@ class StopwordsReaderTest {
 		""".trimIndent()
 
 		// store the stopwords in a file and return the path to the file
-		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, stopwordsString)
+		val stopwordsFilePath = FileUtils.createTempFileWithContent(tempDir, stopwordsString)
 
 		val stopwords = StopwordsReader().readFromFile(stopwordsFilePath)
 
