@@ -1,5 +1,6 @@
 package hiring.wordcount.io
 
+import hiring.wordcount.util.StopwordFileUtils
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -23,7 +24,7 @@ class StopwordsReaderTest {
 		""".trimIndent()
 
 		// store the stopwords in a file and return the path to the file
-		val stopwordsFilePath = createTempStopwordsFile(tempDir, stopwordsString)
+		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, stopwordsString)
 
 		val stopwords = StopwordsReader().readFromFile(stopwordsFilePath)
 
@@ -33,7 +34,7 @@ class StopwordsReaderTest {
 
 	@Test
 	fun `read empty stopwords file`(@TempDir tempDir: Path) {
-		val stopwordsFilePath = createTempStopwordsFile(tempDir, "")
+		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, "")
 
 		val stopwords = StopwordsReader().readFromFile(stopwordsFilePath)
 
@@ -58,7 +59,7 @@ class StopwordsReaderTest {
 		""".trimIndent()
 
 		// store the stopwords in a file and return the path to the file
-		val stopwordsFilePath = createTempStopwordsFile(tempDir, stopwordsString)
+		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, stopwordsString)
 
 		assertThrows<IOException> {
 			StopwordsReader().readFromFile(stopwordsFilePath)
@@ -80,25 +81,11 @@ class StopwordsReaderTest {
 		""".trimIndent()
 
 		// store the stopwords in a file and return the path to the file
-		val stopwordsFilePath = createTempStopwordsFile(tempDir, stopwordsString)
+		val stopwordsFilePath = StopwordFileUtils.createTempStopwordsFile(tempDir, stopwordsString)
 
 		val stopwords = StopwordsReader().readFromFile(stopwordsFilePath)
 
 		assertEquals(4, stopwords.size)
 		assertTrue(stopwords.words.containsAll(setOf("the", "a", "on", "off")))
-	}
-
-
-	private fun createTempStopwordsFile(tempDir: Path, stopwords: String): Path {
-		val stopwordsFilePath = tempDir.resolve("stopwords.txt")
-
-		try {
-			Files.createFile(stopwordsFilePath)
-			Files.write(stopwordsFilePath, stopwords.toByteArray(Charsets.UTF_8))
-		} catch (e: IOException) {
-			println("Error while writing temp file for stopwords $stopwordsFilePath: ${e.message}")
-			throw e
-		}
-		return stopwordsFilePath
 	}
 }
