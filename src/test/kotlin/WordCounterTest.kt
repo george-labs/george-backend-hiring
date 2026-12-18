@@ -5,21 +5,21 @@ class WordCounterTest {
 
     @Test
     fun `should count the number of words`() {
-        assertEquals(2, WordCounter.count("Hello World!", emptyList()).wordCount) {
+        assertEquals(2, WordCounter.count("Hello World!").wordCount) {
             "Should count the number of words"
         }
     }
 
     @Test
     fun `should not count numbers as words`() {
-        assertEquals(0, WordCounter.count("123 456", emptyList()).wordCount) {
+        assertEquals(0, WordCounter.count("123 456").wordCount) {
             "Should not count numbers as words"
         }
     }
 
     @Test
     fun `should recognize words with any kind of separator`() {
-        assertEquals(4, WordCounter.count("Hello world,Hello , World", emptyList()).wordCount) {
+        assertEquals(4, WordCounter.count("Hello world,Hello , World").wordCount) {
             "Should recognize words with any kind of separator (e.g. ',')"
         }
     }
@@ -40,7 +40,7 @@ class WordCounterTest {
 
     @Test
     fun `should count the unique words with ignoring the case sensitivity`() {
-        assertEquals(2, WordCounter.count("AAA Aaa bb BB Bb", emptyList()).uniqueWordCount) {
+        assertEquals(2, WordCounter.count("AAA Aaa bb BB Bb").uniqueWordCount) {
             "Unique words should be counted correctly"
         }
     }
@@ -49,6 +49,27 @@ class WordCounterTest {
     fun `should count the no of unique words excluding stop words`() {
         assertEquals(2, WordCounter.count("AAA Aaa bb BB Bb and from", listOf("and", "from")).uniqueWordCount) {
             "Unique words should be counted correctly excluding the stop words"
+        }
+    }
+
+    @Test
+    fun `should not count the hyphened words twice`() {
+        assertEquals(1, WordCounter.count("Non-Stop").wordCount) {
+            "Should not count hyphened words twice"
+        }
+    }
+
+    @Test
+    fun `should count hte unique words fien with the hyphened words`() {
+        assertEquals(1, WordCounter.count("Humpty-Dumpty humpty-dumpty").uniqueWordCount) {
+            "Unique words should be counted correctly with ignoring case sensitivity for hyphened words"
+        }
+    }
+
+    @Test
+    fun `should count the hyphened words with stop words`() {
+        assertEquals(1, WordCounter.count("Humpty-Dumpty from", listOf("from")).wordCount) {
+            "Hyphened words should be counted correctly with stop words"
         }
     }
 }

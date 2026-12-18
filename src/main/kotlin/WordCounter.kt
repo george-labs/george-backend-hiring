@@ -1,7 +1,7 @@
 object WordCounter {
-    private val wordPattern = Regex("[a-zA-Z]+")
+    private val wordPattern = Regex("[A-Za-z]+(?:-[A-Za-z]+)?")
 
-    fun count(text: String, stopWords: List<String>): WordCountResult {
+    fun count(text: String, stopWords: List<String> = emptyList()): WordCountResult {
         val allWords = wordPattern.findAll(text)
             .filter { it.value.lowercase() !in stopWords }
             .toList()

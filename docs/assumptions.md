@@ -48,3 +48,13 @@
   - Test case sensitivity for unique words
   - Test the output which is getting printed on the console
   - Test the no of unique words excluding the stop words
+## Iteration 5
+- Assumption:
+  - Hyphened words are counted as one
+- Design:
+  - Add a new Regex pattern in the `WordCount`
+  - Nothing else needs to be changed
+- TDD:
+  - Test the case for hyphened words
+  - Test them with stop words
+  - Make sure the unique words are counted correctly with teh hyphened words
