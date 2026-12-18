@@ -28,7 +28,15 @@ fun loadStopWords(path: Path): List<String> {
     }
 }
 
-fun parseFilename(args: Array<String>): Path? {
+fun parseArgs(args: Array<String>): Arguments {
+    TODO()
+}
+
+internal fun parseIndexArg(args: Array<String>): Boolean {
+    TODO()
+}
+
+internal fun parseFilename(args: Array<String>): Path? {
     require(args.size <= 1) { "Invalid number of arguments: ${args.size}" }
 
     val filename = args.firstOrNull() ?: return null
@@ -44,3 +52,8 @@ fun getText(path: Path? = null, readConsole: () -> String = ::readln): String {
     print("Enter text: ")
     return if (path != null) Files.readString(path) else readConsole()
 }
+
+data class Arguments(
+    val fileName: Path? = null,
+    val indexEnabled: Boolean = false,
+)

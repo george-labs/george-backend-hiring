@@ -79,4 +79,11 @@ class WordCounterTest {
             "Should calculate the average length of the all words excluding stop words"
         }
     }
+
+    @Test
+    fun `should calculate the indexed words excluding stop words`() {
+        assertEquals(listOf("had", "lamb", "little", "Mary"), WordCounter.count("Mary had a little lamb", listOf("a"), indexEnabled = true).indexedWords) {
+            "Should calculate the indexed words excluding stop words"
+        }
+    }
 }

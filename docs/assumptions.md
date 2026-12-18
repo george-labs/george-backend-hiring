@@ -70,3 +70,15 @@
   - Test the simple case 
   - Test exclusion of the stop words
   - Test hte output of having only two decimal points
+## Iteration 7
+  - Assumptions:
+    - Index is a sorted list of unique words
+  - Design:
+    - Add another method for parsing the index arg in the main
+    - Add a wrapper method for hte parsing to call the other two methods and make them internal that we keep the tests unchanged
+    - Pass the `indexEnabled` to the `WordCounter.count` and calculate it if needed
+    - Add the index as part of the `WordCountResult` and pass it 
+  - TDD:
+    - Test the index arg parsing
+    - Test the output preparation with index and keep the previous tests unchanged
+    - Test the index calculation in the `WordCounterTest` with stop words
