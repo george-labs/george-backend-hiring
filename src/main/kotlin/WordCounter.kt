@@ -9,9 +9,11 @@ object WordCounter {
         val uniqueWordsCount = allWords.map { it.value.lowercase() }
             .distinct()
             .count()
+        val averageWordsLength = allWords.map { it.value.length }.average()
         return WordCountResult(
-            totalWordsCount,
-            uniqueWordsCount
+            wordCount = totalWordsCount,
+            uniqueWordCount = uniqueWordsCount,
+            averageWordLength = averageWordsLength
         )
     }
 }

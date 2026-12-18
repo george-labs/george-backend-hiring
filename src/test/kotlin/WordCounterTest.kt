@@ -72,4 +72,11 @@ class WordCounterTest {
             "Hyphened words should be counted correctly with stop words"
         }
     }
+
+    @Test
+    fun `should calculate the average length of the all words excluding stop words`() {
+        assertEquals(5.0 , WordCounter.count("Hello World from and", listOf("from", "and")).averageWordLength) {
+            "Should calculate the average length of the all words excluding stop words"
+        }
+    }
 }

@@ -2,6 +2,9 @@ import WordCounter.count
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 import kotlin.system.exitProcess
 
 val stopWordsPath: Path = Path.of("src/main/resources/stop-words.txt")
@@ -12,7 +15,8 @@ fun main(args: Array<String>) {
 }
 
 fun prepareResults(wordCountResult: WordCountResult): String {
-    return "Number of words: ${wordCountResult.wordCount}, unique: ${wordCountResult.uniqueWordCount}"
+    val formatter = DecimalFormat("0.##", DecimalFormatSymbols(Locale.US))
+    return "Number of words: ${wordCountResult.wordCount}, unique: ${wordCountResult.uniqueWordCount}; average word length: ${formatter.format(wordCountResult.averageWordLength)} characters"
 }
 
 fun loadStopWords(path: Path): List<String> {

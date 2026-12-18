@@ -58,3 +58,15 @@
   - Test the case for hyphened words
   - Test them with stop words
   - Make sure the unique words are counted correctly with teh hyphened words
+## Iteration 6
+- Assumptions:
+  - Add the average length of the all words excluding the stop words
+  - We need to have only up to 2 decimal points in the result being printed
+- Design:
+  - Add it as part of the `WordCountResult`
+  - Calculate its value in the `WordCounter.count`
+  - Update the `prepareResult` in the Main class
+- TDD:
+  - Test the simple case 
+  - Test exclusion of the stop words
+  - Test hte output of having only two decimal points
