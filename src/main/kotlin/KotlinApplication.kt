@@ -33,5 +33,6 @@ fun parseFilename(args: Array<String>): Path? {
 }
 
 fun getText(path: Path? = null, readConsole: () -> String = ::readln): String {
+    print("Enter text: ")
     return if (path != null) Files.readString(path) else readConsole()
 }
