@@ -38,3 +38,13 @@
   - Check the reading of the file
   - Test the argument parser
   - No tests is needed for the `WordCounter` as it remains the same
+## Iteration 4
+- Assumptions:
+  - Unique words need no case sensitivity
+- Design:
+  - Add the `WordCountResult` as a DTO to pass to Main class
+- TDD:
+  - Simple case with unique words count
+  - Test case sensitivity for unique words
+  - Test the output which is getting printed on the console
+  - Test the no of unique words excluding the stop words

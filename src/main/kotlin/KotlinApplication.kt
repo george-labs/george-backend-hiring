@@ -8,7 +8,11 @@ val stopWordsPath: Path = Path.of("src/main/resources/stop-words.txt")
 
 fun main(args: Array<String>) {
     val text = getText(parseFilename(args)) { readln() }
-    println("Number of words: ${count(text, loadStopWords(stopWordsPath))}")
+    println(prepareResults(count(text, loadStopWords(stopWordsPath))))
+}
+
+fun prepareResults(wordCountResult: WordCountResult): String {
+    return "Number of words: ${wordCountResult.wordCount}, unique: ${wordCountResult.uniqueWordCount}"
 }
 
 fun loadStopWords(path: Path): List<String> {
