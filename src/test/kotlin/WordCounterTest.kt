@@ -5,21 +5,21 @@ class WordCounterTest {
 
     @Test
     fun `should count the number of words`() {
-        assertEquals(WordCounter.count("Hello World!"), 2) {
+        assertEquals(2, WordCounter.count("Hello World!", emptyList())) {
             "Should count the number of words"
         }
     }
 
     @Test
     fun `should not count numbers as words`() {
-        assertEquals(WordCounter.count("123 456"), 0) {
+        assertEquals(0, WordCounter.count("123 456", emptyList())) {
             "Should not count numbers as words"
         }
     }
 
     @Test
     fun `should recognize words with any kind of separator`() {
-        assertEquals(WordCounter.count("Hello world,Hello , World"), 4) {
+        assertEquals(4, WordCounter.count("Hello world,Hello , World", emptyList())) {
             "Should recognize words with any kind of separator (e.g. ',')"
         }
     }
