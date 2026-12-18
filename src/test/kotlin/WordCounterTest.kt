@@ -23,4 +23,18 @@ class WordCounterTest {
             "Should recognize words with any kind of separator (e.g. ',')"
         }
     }
+
+    @Test
+    fun `should not count stop words`() {
+        assertEquals(2, WordCounter.count("Hello from the world", listOf("from", "the"))) {
+            "Should not count stop words"
+        }
+    }
+
+    @Test
+    fun `should return zero if we are passing only stop words upper or lower case to count`() {
+        assertEquals(0, WordCounter.count("and And the The THE", listOf("and", "the"))) {
+            "Should not count stop words with no case sensitivity"
+        }
+    }
 }

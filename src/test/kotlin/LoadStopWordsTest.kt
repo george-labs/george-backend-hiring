@@ -13,7 +13,7 @@ class LoadStopWordsTest {
     fun `should load the stop words with having one word per line in the file`() {
         val file = tempDir.resolve("test.txt")
         Files.writeString(file, "the\na\non\noff")
-        assertEquals(listOf("the", "a", "on", "off"), loadStopWords()) {
+        assertEquals(listOf("the", "a", "on", "off"), loadStopWords(file)) {
             "We should load one word per line in the file"
         }
     }

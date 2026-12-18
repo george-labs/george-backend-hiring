@@ -16,6 +16,7 @@
 - Assumptions:
   - stop words file contains one word per line 
   - Do not count them in the word counter
+  - Handle stop words with no case sensitivity
 - Design:
   - As my priority is to keep the `WordCounter` as simple as possible I keep it as an `object`
   - Pass the stop words from the Main class
@@ -24,3 +25,4 @@
   - Check the reading for the file (loadStopWords function)
   - Exclude the stop words
   - If all stop words it should return 0
+  - Check the case sensitivity
