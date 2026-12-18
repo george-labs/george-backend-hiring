@@ -26,3 +26,15 @@
   - Exclude the stop words
   - If all stop words it should return 0
   - Check the case sensitivity
+## Iteration 3
+- Assumptions:
+  - Read from the file if provided
+  - If not read it from the console again 
+- Design:
+  - Parse the argument for filename if provided
+  - Read the file and pass the text to the `WordCounter` from the `main`
+  - The other design is to have an interface for `TextReader` and have two implementors for it named `FileReader` and `ConsoleReader` but now it is too simple to add them 
+- TDD:
+  - Check the reading of the file
+  - Test the argument parser
+  - No tests is needed for the `WordCounter` as it remains the same

@@ -7,8 +7,7 @@ import kotlin.system.exitProcess
 val stopWordsPath: Path = Path.of("src/main/resources/stop-words.txt")
 
 fun main(args: Array<String>) {
-    print("Enter text:")
-    val text = readln()
+    val text = getText(parseFilename(args)) { readln() }
     println("Number of words: ${count(text, loadStopWords(stopWordsPath))}")
 }
 
@@ -19,4 +18,20 @@ fun loadStopWords(path: Path): List<String> {
         System.err.println("Unable to load stop words. error: ${e.message}")
         exitProcess(1)
     }
+}
+
+fun parseFilename(args: Array<String>): Path? {
+    require(args.size <= 1) { "Invalid number of arguments: ${args.size}" }
+
+    val filename = args.firstOrNull() ?: return null
+
+    if (filename.isEmpty()) {
+        throw IllegalArgumentException("Invalid filename: $filename")
+    } else {
+        return Path.of(filename)
+    }
+}
+
+fun getText(path: Path? = null, readConsole: () -> String = ::readln): String {
+    return if (path != null) Files.readString(path) else readConsole()
 }
